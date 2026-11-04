@@ -50,6 +50,9 @@ statusline.section_location = function()
   return '%2l:%-2v'
 end
 require('mini.tabline').setup()
+vim.pack.add { 'https://github.com/echasnovski/mini.icons' }
+require('mini.icons').setup()
+require('mini.icons').mock_nvim_web_devicons() -- fzf-lua, neo-tree, render-markdown read this
 vim.keymap.set('n', '<Tab>', '<Cmd>bnext<CR>', { desc = 'Next buffer' })
 vim.keymap.set('n', '<S-Tab>', '<Cmd>bprevious<CR>', { desc = 'Previous buffer' })
 require('mini.sessions').setup {
@@ -136,8 +139,12 @@ vim.api.nvim_create_autocmd('FileType', {
       if pcall(vim.treesitter.language.add, lang) then
         pcall(vim.treesitter.start, ev.buf)
         vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-      else
-        pcall(require('nvim-treesitter').install, { lang })
+      elseif vim.fn.executable 'tree-sitter' == 1 then -- builds need the CLI; without it legacy syntax covers the gap
+        require('nvim-treesitter').install({ lang }, function()
+          if vim.api.nvim_buf_is_valid(ev.buf) then
+            pcall(vim.treesitter.start, ev.buf)
+          end
+        end)
       end
     end
   end,
@@ -187,17 +194,7 @@ require('gitsigns').setup {
 
 -- notes
 vim.pack.add { 'https://github.com/MeanderingProgrammer/render-markdown.nvim' }
-require('render-markdown').setup {}
-
--- ai
--- vim.pack.add { 'https://github.com/supermaven-inc/supermaven-nvim' }
--- require('supermaven-nvim').setup {
---   keymaps = { accept_suggestion = '<C-l>', clear_suggestion = '<C-]>' },
---   ignore_filetypes = { bigfile = true },
---   color = { suggestion_color = '#6c7086', cterm = 244 },
---   log_level = 'off',
---   disable_inline_completion = false,
--- }
+require('render-markdown').setup { html = { enabled = false }, latex = { enabled = false } }
 
 -- built-in
 vim.cmd.packadd 'nvim.undotree'
