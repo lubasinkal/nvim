@@ -49,5 +49,11 @@ vim.diagnostic.config {
   virtual_text = true,
   underline = { severity = { min = vim.diagnostic.severity.WARN } },
   float = { scope = 'cursor', focus = false },
-  jump = { float = true },
+  jump = {
+    on_jump = function(diagnostic, bufnr)
+      if diagnostic then
+        vim.diagnostic.open_float { bufnr = bufnr, scope = 'cursor' }
+      end
+    end,
+  },
 }
