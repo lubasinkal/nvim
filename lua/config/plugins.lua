@@ -140,11 +140,7 @@ vim.api.nvim_create_autocmd('FileType', {
         pcall(vim.treesitter.start, ev.buf)
         vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
       elseif vim.fn.executable 'tree-sitter' == 1 then -- builds need the CLI; without it legacy syntax covers the gap
-        require('nvim-treesitter').install({ lang }, function()
-          if vim.api.nvim_buf_is_valid(ev.buf) then
-            pcall(vim.treesitter.start, ev.buf)
-          end
-        end)
+        require('nvim-treesitter').install { lang } -- highlights start on the next open
       end
     end
   end,
