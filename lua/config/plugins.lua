@@ -50,17 +50,6 @@ statusline.section_location = function()
   return '%2l:%-2v'
 end
 require('mini.tabline').setup()
-vim.pack.add { 'https://github.com/echasnovski/mini.icons' }
-require('mini.icons').setup()
-require('mini.icons').mock_nvim_web_devicons() -- fzf-lua, neo-tree, render-markdown read this
-vim.keymap.set('n', '<Tab>', '<Cmd>bnext<CR>', { desc = 'Next buffer' })
-vim.keymap.set('n', '<S-Tab>', '<Cmd>bprevious<CR>', { desc = 'Previous buffer' })
-require('mini.sessions').setup {
-  directory = vim.fn.stdpath 'data' .. '/sessions/',
-  file = '',
-  force = { read = true, write = true, delete = true },
-  verbose = { write = true, delete = true },
-}
 
 vim.pack.add { 'https://github.com/folke/which-key.nvim' }
 require('which-key').setup {
@@ -145,6 +134,28 @@ vim.api.nvim_create_autocmd('FileType', {
     end
   end,
 })
+
+-- treesitter textobjects (af/if, ac/ic, aa/ia) and sticky context header
+vim.pack.add { { src = 'https://github.com/nvim-treesitter/nvim-treesitter-textobjects', version = 'main' } }
+require('nvim-treesitter-textobjects').setup { select = { lookahead = true } }
+local function tso_select(query)
+  return function()
+    require('nvim-treesitter-textobjects.select').select_textobject(query, 'textobjects')
+  end
+end
+for key, query in pairs {
+  af = '@function.outer',
+  ['if'] = '@function.inner',
+  ac = '@class.outer',
+  ic = '@class.inner',
+  aa = '@parameter.outer',
+  ia = '@parameter.inner',
+} do
+  vim.keymap.set({ 'x', 'o' }, key, tso_select(query), { desc = 'Textobject ' .. query })
+end
+
+vim.pack.add { 'https://github.com/nvim-treesitter/nvim-treesitter-context' }
+require('treesitter-context').setup { max_lines = 3 }
 
 -- git
 vim.pack.add { 'https://github.com/lewis6991/gitsigns.nvim' }
