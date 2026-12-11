@@ -203,6 +203,12 @@ require('gitsigns').setup {
 vim.pack.add { 'https://github.com/MeanderingProgrammer/render-markdown.nvim' }
 require('render-markdown').setup { html = { enabled = false }, latex = { enabled = false } }
 
+vim.pack.add {
+  'https://github.com/lubasinkal/marko.nvim',
+}
+
+require('marko').setup {}
+
 -- built-in
 vim.cmd.packadd 'nvim.undotree'
 

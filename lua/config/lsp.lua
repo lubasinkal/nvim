@@ -32,7 +32,7 @@ vim.api.nvim_create_autocmd('LspDetach', {
   group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = true }),
   callback = function(event)
     vim.lsp.buf.clear_references()
-    vim.api.nvim_clear_autocmds { group = hl_group, buffer = event.buf }
+    vim.api.nvim_clear_autocmds { group = hl_group, buf = event.buf }
   end,
 })
 
@@ -53,8 +53,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
     }
     local client = vim.lsp.get_client_by_id(event.data.client_id)
     if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then
-      vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, { buffer = event.buf, group = hl_group, callback = vim.lsp.buf.document_highlight })
-      vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, { buffer = event.buf, group = hl_group, callback = vim.lsp.buf.clear_references })
+      vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, { buf = event.buf, group = hl_group, callback = vim.lsp.buf.document_highlight })
+      vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, { buf = event.buf, group = hl_group, callback = vim.lsp.buf.clear_references })
     end
   end,
 })
