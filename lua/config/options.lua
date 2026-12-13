@@ -31,6 +31,24 @@ vim.opt.pumheight = 10
 vim.opt.completeopt = 'menu,menuone,noselect'
 vim.opt.wildmode = 'longest:full,full'
 
+-- Over SSH there is usually no xclip/xsel/wl-copy on the remote host, which
+-- causes the "no provider" error. Use OSC 52 so yanks reach the local clipboard
+-- through the terminal (Windows Terminal / WezTerm / etc.).
+local no_clip_tool = vim.fn.executable('xclip') == 0 and vim.fn.executable('xsel') == 0 and vim.fn.executable('wl-copy') == 0
+if vim.env.SSH_CONNECTION and no_clip_tool then
+  local function paste()
+    return { vim.fn.split(vim.fn.getreg(''), '\n'), vim.fn.getregtype('') }
+  end
+  vim.g.clipboard = {
+    name = 'OSC 52',
+    copy = {
+      ['+'] = require('vim.ui.clipboard.osc52').copy('+'),
+      ['*'] = require('vim.ui.clipboard.osc52').copy('*'),
+    },
+    paste = { ['+'] = paste, ['*'] = paste },
+  }
+end
+
 vim.schedule(function()
   vim.o.clipboard = 'unnamedplus'
 end)
