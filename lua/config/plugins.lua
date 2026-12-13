@@ -95,6 +95,13 @@ fzf.setup {
   },
   buffers = { sort_lastused = true, previewer = false, winopts = { height = 0.4, width = 0.6, row = 0.4 } },
   oldfiles = { include_current_session = true },
+  files = {
+    fd_opts = "--color=never --type f --type l --hidden --follow --exclude .git --exclude node_modules",
+    rg_opts = "--color=never --files --hidden --follow -g '!{.git,node_modules}/*'",
+  },
+  grep = {
+    rg_opts = "--column --line-number --no-heading --color=always --smart-case --hidden -g '!{.git,node_modules}/*'",
+  },
   lsp = { async_or_timeout = 5000, symbols = { symbol_style = 1 } },
 }
 fzf.register_ui_select()
