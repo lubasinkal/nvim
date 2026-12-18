@@ -12,7 +12,7 @@ vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Focus down' })
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Focus up' })
 vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Focus right' })
 
--- Move lines / selections (Alt+j/k)
+-- Move lines / selections (Alt+j/k; needs Alt passthrough from terminal/mux — see dotfiles README)
 local function move_opts(desc)
   return { desc = desc, silent = true }
 end
